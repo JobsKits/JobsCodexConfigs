@@ -1,4 +1,4 @@
-# `💻JobsCodexConfigs`
+# `【MacOS】💻JobsCodexConfigs`
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
@@ -44,7 +44,7 @@
 
 [**Git**](https://git-scm.com/) 子模块脚本的用途与执行顺序见[专章说明](#git-submodule-scripts)。
 
-> `💻JobsCodexConfigs` 是 Jobs 本机 [**Codex**](https://openai.com/codex) 全局配置仓库，负责维护 `AGENTS.md`、挂载独立 [**JobsSkills**](https://github.com/JobsKits/JobsSkills) 子模块，并通过脚本部署全局指导与注册现行用户级 Skills。
+> `【MacOS】💻JobsCodexConfigs` 是 Jobs 本机 [**Codex**](https://openai.com/codex) 全局配置仓库，负责维护 `AGENTS.md`、挂载独立 [**JobsSkills**](https://github.com/JobsKits/JobsSkills) 子模块，并通过脚本部署全局指导与注册现行用户级 Skills。
 
 全局规则以本仓库 `AGENTS.md` 为源头；专项 Skills 以 `$HOME/.agents/skills` 的 `JobsSkills` 工作树为现行基准。父仓中的 `skills` 只是子模块挂载和版本指针，不再保留一份由父仓直接跟踪的 Skills 备份。
 
@@ -164,7 +164,7 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、项目定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-`💻JobsCodexConfigs` 面向 Jobs 本机 Codex 工作流，核心目标如下：
+`【MacOS】💻JobsCodexConfigs` 面向 Jobs 本机 Codex 工作流，核心目标如下：
 
 - 维护全局长期规则：仓库根目录 `AGENTS.md`。
 - 维护专项规则：独立 `JobsSkills` 仓库中的 `<skill-name>/SKILL.md`。
@@ -186,7 +186,7 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、目录结构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```text
-💻JobsCodexConfigs/
+【MacOS】💻JobsCodexConfigs/
 ├── AGENTS.md
 ├── README.md
 ├── LICENSE
@@ -222,7 +222,7 @@ JOBS_DOWNLOAD_TIMEOUT=1800 \
 | --- | --- | --- |
 | `AGENTS.md` | `~/.codex/AGENTS.md` | 创建 `~/.codex` 后覆盖写入全局指导文件。 |
 | `$HOME/.agents/skills/*/SKILL.md` | `~/.codex/config.toml` | 扫描现行 `JobsSkills` 工作树，删除并重写 Jobs 受控的 `[[skills.config]]` 注册块。 |
-| `skills` 子模块 | `💻JobsCodexConfigs` Git 索引 | 只记录 `JobsSkills` 提交指针，不覆盖用户级工作树。 |
+| `skills` 子模块 | `【MacOS】💻JobsCodexConfigs` Git 索引 | 只记录 `JobsSkills` 提交指针，不覆盖用户级工作树。 |
 | `skills/*/SKILL.md` | `~/.workbuddy/skills/<name>/SKILL.md` | 只部署带托管标记的目录，覆盖前备份；无标记同名目录默认跳过。 |
 
 可以用环境变量临时改目标：
@@ -451,7 +451,7 @@ ls -la "$HOME/.agents/skills"
 
 | 问题 | 处理方式 |
 | --- | --- |
-| 找不到 `AGENTS.md` | 确认脚本位于 `💻JobsCodexConfigs` 仓库内，或可从脚本所在目录向上找到仓库根目录。 |
+| 找不到 `AGENTS.md` | 确认脚本位于 `【MacOS】💻JobsCodexConfigs` 仓库内，或可从脚本所在目录向上找到仓库根目录。 |
 | `JobsSkills origin 不匹配` | 确认 `$HOME/.agents/skills` 是从 `JobsKits/JobsSkills` 克隆的现行工作树。 |
 | `fzf` 菜单无法显示 | 建议双击 `.command` 或在完整 Terminal TTY 中运行。 |
 | Codex++ 未出现 | 脚本会回退启动官方 Codex；也可以手动打开 `$APPLICATIONS_DIR/Codex++.app` 或 `~/Applications/Codex++.app`。 |
@@ -463,7 +463,7 @@ ls -la "$HOME/.agents/skills"
 ## <span id="jobs-toc-heading-19" data-jobs-toc="v2">十一、维护原则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `AGENTS.md` 以本仓库为源头；Skills 以独立 `JobsSkills` 仓库为源头。
-- `💻JobsCodexConfigs/skills` 只是子模块挂载，父仓不直接跟踪其内部文件。
+- `【MacOS】💻JobsCodexConfigs/skills` 只是子模块挂载，父仓不直接跟踪其内部文件。
 - 长期全局行为写 `AGENTS.md`。
 - 专项技术栈规则以 `$HOME/.agents/skills/<skill-name>/SKILL.md` 现行工作树为基准。
 - 修改专项规则后先在 `JobsSkills` 独立仓库提交、推送，再更新父仓子模块指针。

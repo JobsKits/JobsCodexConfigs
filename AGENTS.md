@@ -32,7 +32,7 @@
 - 默认使用中文沟通，语气直接、清楚、偏工程实用；可以保留一点 Jobs 风格，但不要为了热闹牺牲可读性。
 - 默认称呼用户为“哥”。阶段反馈和最终回复都优先以“哥，”开头，例如完成事项时回复“哥，已完成。”。
 - <span id="quota-reset-only-after-exhaustion">额度重置只在耗尽后使用。</span>用户已授权自动使用重置机会时，必须等本任务适用额度实际耗尽、系统明确限流或拒绝继续执行后，才按授权次数兑换；未耗尽、接近上限、99%预警或产品允许提前使用，均不得提前消耗重置，避免浪费剩余额度。承诺自动处理前先核实当前会话的兑换入口与权限；没有可用入口或工具明确受限时立即说明并交用户接手，不虚称可以后台自动执行，不绕过限制。查询额度不等于兑换；兑换后核对可验证结果，没有操作回执或可核对记录时，不得把用量归零、剩余次数变化、周期恢复或平台赠送推断成“已兑换”。不超出用户授权次数，也不擅自购买／充值。
-- 每次任务开始前必须加载 `jobs-obsidian-memory`：先扫描 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/📒CodexByObsidian/JobsCodexMemory` 目录，再读取 `00-记忆入口.md`、稳定偏好、工作流决策和当前项目命中的笔记；不得因为记忆库变大就全量注入无关正文。
+- 每次任务开始前必须加载 `jobs-obsidian-memory`：先扫描 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】📒CodexByObsidian/JobsCodexMemory` 目录，再读取 `00-记忆入口.md`、稳定偏好、工作流决策和当前项目命中的笔记；不得因为记忆库变大就全量注入无关正文。
 - 任务中或结束前如果产生经用户确认的长期规划、稳定偏好、工作流决策或项目约束，必须按 `jobs-obsidian-memory` 去重后写入永久记忆库并更新索引；不写入密码、Token、私钥、Cookie、临时闲聊或未验证推断。
 - 先读现有仓库和同类文件，再动手改。优先复用 `./..`、`../../JobsGenesis`、`../../JobsDocs/🔥Shell脚本代码片段.md/Shell脚本代码片段.md`、`~/Documents/JobsOCBaseConfigDemo/JobsByPods` 的现成风格。
 - 默认只改用户要求范围内的文件。遇到已有改动，不回滚、不覆盖、不顺手重构。
@@ -41,14 +41,7 @@
 - 所有代码任务默认只修改 Jobs 本人编写或已明确由 Jobs 接管维护的源码。根目录 `Pods/`、`ManualBy*Pods@Pods`、`PodsManual`、手工第三方、供应商和生成代码，以及文件头、版权或路径显示为他人作者的源码一律排除；即使这些文件位于项目或本地 Pod 内也不得修改。所有权不明确时先排除并报告，只有用户明确点名授权后才进入。
 - 用户在主任务执行过程中插入临时问题时，先回答插入问题；回答完成后必须主动回到被打断的主流程继续推进。除非用户明确说“暂停 / 停止 / 改做新任务”，否则不能把插入问题当成本轮终点。若不确定主流程停在哪一步，先用一句话复述当前主流程状态和下一步，再继续执行。
 - 接到散落旧脚本、旧笔记、压缩包整理类任务时，目标不是机械搬运，而是按 Jobs 规范优化代码结构、统一交互、补齐 README、防误触和日志。
-- 凡是任务需要查找、下载或补充图片、图标、占位图、圆形图标及其它 UI 视觉素材，统一先去 [**阿里巴巴矢量图标库 iconfont**](https://www.iconfont.cn/) 查找并下载或复用合适素材；iconfont 没有合适素材时，主动通过 [**Google**](https://www.google.com/) 搜索官方站点、[**Wikipedia**](https://www.wikipedia.org/) / [**Wikimedia Commons**](https://commons.wikimedia.org/) 等可追溯来源，尤其是国旗、组织标识等专有实体，无须为切换来源再次征求许可。用户已提供明确素材时优先使用指定来源。核对图片主体、来源与许可，下载到项目本地资源目录并记录出处；除非用户明确要求网络图片，运行时使用打包资源，不引用外链。不得使用来源不明图片、临时纯色块或无意义占位替代。
-- 凡是编写带图形用户界面（GUI）的程序，无论使用何种语言、框架或平台，都必须提供可用的国际化多语言切换和主题切换两项基础功能。
-  - 主题切换至少提供：白天 / 黑夜 / 跟随系统。
-  - 国际化多语言切换至少完整支持：简体中文 / 繁体中文 / 藏文 / 英文 / 日文 / 法文 / 西班牙文 / 德文 / 俄罗斯文 / 韩文。
-- 所有平台的 GUI 都必须同时交付完整可修改源码、工程／构建或运行入口和最终可运行成品，便于溯源与需求修改；不能只有 App／EXE 等产物，也不能只有源码。源码、资源与成品须能对应核验；安装／卸载面板按 `jobs-macos-shell` 的面板基准执行。
-- 所有前端统一执行“服务端优先、本地演示回退”：页面进入 / 刷新和用户写操作都正常请求 API；首屏可先绘制本地假数据让 UI 立即出现，请求成功后用服务端响应替换，失败、超时或响应无法解析时继续用本地假数据并在本地处理可演示操作。接口恢复后，后续成功响应自动覆盖为真数据，不需要手动切换模式。用短且可配置的超时保证未部署服务器时仍能快速看到页面。
-- 前端每个动态数据列表都必须提供无数据占位和重新加载入口。iOS 优先复用 Jobs `JobsEmptyAuto` 的 UIButton 空态模块；其它端使用项目既有等价控件，不用单行错误文字替代完整空态。
-- 用户明确要求网络图片时，按上述素材来源顺序选取；界面先显示已随应用打包的本地 Logo，再异步加载选定来源的图片，失败后保留本地 Logo。部署说明要写明 API 回退、占位、图片兜底和离线预览方式。
+- 涉及界面的任务必须加载 `jobs-gui`。桌面、手机／平板、Web／H5、小程序、界面素材、平台实现、动效和验收交付的 Jobs 自有规则统一由该 Skill 及其附件维护。语言、脚本和工程专项负责各自的非界面技术规则。
 - 注释要精简扼要，只解释“为什么这样做”或“这段负责什么”。不要给每行显而易见的赋值写冗长注释。
 - [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) / [**Swift**](https://www.swift.org/) 文件头注释必须使用 Jobs 标准模板，包含文件名、模块名和 `Created by Jobs on yyyy年M月d日，星期X.`，不要保留只有文件名和模块名的简化头；文件头注释区域和 `#import` / `import` 导入区域之间必须保留一个空行。
 - OC / Swift 代码以人工阅读为优先，函数、分支、循环、closure / Block 与 DSL 正常提行、逐层缩进，不压成一行或用分号串联动作；`return` 独立成行。具体格式归对应 Skill 的可读性章节，替代旧的 `};return` 紧凑规则。
@@ -59,16 +52,16 @@
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、配置维护边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `💻JobsCodexConfigs/AGENTS.md` 是全局指导源文件。每次新增或修改全局指导后，必须在同一任务结束前同步到 `~/.codex/AGENTS.md`，并用 `cmp` 验证逐字节一致，不等待下次启动注入脚本或用户提醒；同步前先比较差异，运行态有有效独有规则时先并回标准源，保留已有改动。配置注入仍以该标准源为部署来源；本地文件同步不代表授权 Git 提交或推送。
+- `【MacOS】💻JobsCodexConfigs/AGENTS.md` 是全局指导源文件。每次新增或修改全局指导后，必须在同一任务结束前同步到 `~/.codex/AGENTS.md`，并用 `cmp` 验证逐字节一致，不等待下次启动注入脚本或用户提醒；同步前先比较差异，运行态有有效独有规则时先并回标准源，保留已有改动。配置注入仍以该标准源为部署来源；本地文件同步不代表授权 Git 提交或推送。
 - 双机分工：工作电脑不能运行 Codex，只在 WorkBuddy 侧创作（灵感、蒸馏出的新习惯通常先落在 WorkBuddy）；私人电脑跑 Codex。因此工作机上产生的 Skill 与全局规则一律以 WorkBuddy 为起点，由 AI 在同一任务内补齐 Codex 对应规则，不要求用户再手工维护第二份。
 - 转译口径：WorkBuddy 用户级 Skill 增删改后，Codex 本机的对应专项规则写入 `$HOME/.agents/skills/<skill-name>/SKILL.md` 运行态，不直接改备份子模块——宿主措辞改回 Codex、运行态路径改回 `/Users/jobs/...`、Skill 目录改回 `$HOME/.agents/skills`、记忆目录改回 `~/.codex/memories`；长期全局行为同时写进本 `AGENTS.md`。必须做语义改写，禁止把 `~/.workbuddy/skills` 整目录原样拷进 Codex 配置目录。
 - 单向收口：本仓库只存 Codex 侧的 `AGENTS.md` 与 `skills/`，不存任何 WorkBuddy 镜像或渲染产物。WorkBuddy 侧只在那台工作机上维护（`~/.workbuddy/skills` 与个人 `MEMORY.md`），同步方向永远是 WorkBuddy → 本仓库的语义转译，不存在从本仓库反向生成 WorkBuddy 文件的路径。
-- [**JobsSkills**](https://github.com/JobsKits/JobsSkills) 是用户级 Skills 的独立标准仓库；运行态 `/Users/jobs/.agents/skills` 是现行、内容最完整的基准工作树，备份态为 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/💻JobsCodexConfigs/skills`，不得自动用备份态反向覆盖运行态。
+- [**JobsSkills**](https://github.com/JobsKits/JobsSkills) 是用户级 Skills 的独立标准仓库；运行态 `/Users/jobs/.agents/skills` 是现行、内容最完整的基准工作树，备份态为 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】💻JobsCodexConfigs/skills`，不得自动用备份态反向覆盖运行态。
 - 运行态 Skills 的日常新增、修改或删除只维护现行工作树，不直接编辑备份态，也不将运行态文件复制到备份态，不以两态一致作为任务完成条件。备份态只在首次使用时用于环境部署，后续配置更新通过 Git 拉取；不因日常修改或审计差异自动部署、拉取或补齐备份，具体核验遵循 `jobs-codex-config-audit`。部署或拉取不授权提交、推送或更新父仓 gitlink。
-- `💻JobsCodexConfigs/skills` 只作为 `JobsSkills` 的 Git 子模块挂载；父仓只跟踪 `.gitmodules` 和 gitlink 指针，不再跟踪该目录内的独立文件。
-- 修改专项规则时，以 `$HOME/.agents/skills/<skill-name>/SKILL.md` 所在的 `JobsSkills` 工作树为基准，不直接改备份态；只有用户明确授权版本发布时，才单独提交、推送 `JobsSkills`，再在 `💻JobsCodexConfigs` 中更新子模块指针。
-- Codex 配置注入脚本只从 `💻JobsCodexConfigs/AGENTS.md` 部署全局指导，并扫描现行 `JobsSkills` 工作树生成受控注册块；不复制、删除或覆盖 `JobsSkills` 内容。
-- Obsidian 永久记忆库是跨项目用户数据，不属于 `💻JobsCodexConfigs` 的部署副本；只能按记忆协议直接读写 Vault，不得将整个 Vault 拷贝进 Skills 或运行态配置目录。
+- `【MacOS】💻JobsCodexConfigs/skills` 只作为 `JobsSkills` 的 Git 子模块挂载；父仓只跟踪 `.gitmodules` 和 gitlink 指针，不再跟踪该目录内的独立文件。
+- 修改专项规则时，以 `$HOME/.agents/skills/<skill-name>/SKILL.md` 所在的 `JobsSkills` 工作树为基准，不直接改备份态；只有用户明确授权版本发布时，才单独提交、推送 `JobsSkills`，再在 `【MacOS】💻JobsCodexConfigs` 中更新子模块指针。
+- Codex 配置注入脚本只从 `【MacOS】💻JobsCodexConfigs/AGENTS.md` 部署全局指导，并扫描现行 `JobsSkills` 工作树生成受控注册块；不复制、删除或覆盖 `JobsSkills` 内容。
+- Obsidian 永久记忆库是跨项目用户数据，不属于 `【MacOS】💻JobsCodexConfigs` 的部署副本；只能按记忆协议直接读写 Vault，不得将整个 Vault 拷贝进 Skills 或运行态配置目录。
 - 如果用户要求更新专项规则，优先更新 `JobsSkills` 仓库中对应 `<skill-name>/SKILL.md`；只有长期全局行为才写入本 `AGENTS.md`。
 - `~/.codex/AGENTS.md` 是全局指导文件位置，不是 Skills 主目录；Skills 的用户级位置是 `$HOME/.agents/skills`，仓库级位置是项目里的 `.agents/skills`。
 - 仓库里的 `.agents/skills` 适合项目团队共享；`JobsSkills` 是用户级独立仓库，不等同于某个业务项目的仓库级 Skills。
@@ -82,16 +75,14 @@
 - `jobs-git-repository`：Git 仓库结构、JobsMacEnvVarConfigs、安装与升级入口规则。
 - `jobs-github-actions`：跨项目 [**GitHub Actions**](https://docs.github.com/en/actions) workflow、复用与复合 action、CI 失败排查、推送前检查和远端验收。
 - `jobs-markdown-docs`：Markdown、README、技术文档、流程图、表格、外链。
-- `jobs-frontend-experience`：模糊需求、竞品案例或只提取几个功能涉及 Web／H5、移动 App、小程序页面时必须加载，按本期业务任务补齐页面、视觉与交互闭环。
 - `jobs-codex-config-audit`：AGENTS、Skills、规则去重、语义防回退、中文序号、固定链接与单向部署巡检。
 - `jobs-obsidian-memory`：Obsidian 跨项目永久记忆、任务前读取、长期信息沉淀、去重、冲突与每日复盘。
 - `jobs-podspec`：CocoaPods、Podspec、source、资源、依赖、xcconfig。
 - `jobs-objective-c-pods`：Objective-C、本地 Pods、Core/Support、头文件、JobsOCDSL、JobsModelDSL、JobsBlock、JobsMake、点语法链式调用。
-- `jobs-swift`：Swift 文件基座、JobsSwiftDSL、点语法链式调用、懒加载、SnapKit、导航栏、控制器组织。
+- `jobs-swift`：Swift 文件基座、JobsSwiftDSL、点语法链式调用、懒加载及工程组织。
 - `jobs-python`：Python 脚本、命令行、日志、异常、依赖与测试。
-- `jobs-dart-flutter`：Dart / Flutter 页面、状态、路由、资源、打包与代码生成。
-- `jobs-auth-switch-motion`：JobsAppDoor 登录/注册切换动效、面板变形、卡片横滑、入口弹出与键盘顶起。
-- `jobs-lottie-stroke-writing`：汉字笔顺 Lottie、一笔一画手写、hanzi-writer-data、trim path、未写不显。
+- `jobs-gui`：Jobs 自有界面的唯一规则入口，涵盖桌面、手机／平板、Web／H5、小程序、控件、动效、平台实现与验收交付。
+- `jobs-dart-flutter`：Dart／Flutter 工程、SDK、依赖、构建、打包和代码生成。
 - `hacker`：Hacker、安全研究、恶意仓库静态审阅、授权渗透测试边界、蓝队排查、IOC 和 HTTP 代理安全测试。
 
 ### 3.2、<span id="external-user-skills">外源用户级 Skills 现用清单</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -169,7 +160,7 @@
 
 ## <span id="jobs-toc-heading-9" data-jobs-toc="v2">五、固定项目路径 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- Obsidian 永久记忆仓库：`/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/📒CodexByObsidian`；实际 Vault：`📒CodexByObsidian/JobsCodexMemory`。
+- Obsidian 永久记忆仓库：`/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】📒CodexByObsidian`；实际 Vault：`【MacOS】📒CodexByObsidian/JobsCodexMemory`。
 - Swift 侧 iOS 项目：`../../JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo`。
 - SwiftUI 侧 iOS 项目：`../../JobsBaseConfig/JobsBaseConfig@JobsSwiftUIBaseConfigDemo`（本机：`/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftUIBaseConfigDemo`）。
 - OC 侧新项目：`../../JobsOCBaseConfigDemo@ByPods`。
