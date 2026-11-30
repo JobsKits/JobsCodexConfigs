@@ -149,6 +149,7 @@
 ## <span id="jobs-toc-heading-8" data-jobs-toc="v2">四、专项规则加载原则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 命中某个任务类型时，优先加载对应 Skill 的完整规则；不要把所有专项规范一次性塞回本全局文件。
+- 修改现有 Jobs 自维护入口、功能、配置或文档时，先查 [维护结对索引](</Users/jobs/.agents/skills/jobs-codex-config-audit/维护结对索引.md>)。命中项按归属 Skill 同轮核对相关入口、目录及副本，遵循该项的同步方向和例外。
 - 编写、修改或审查 `.github/workflows/`、复用 workflow、复合 action，排查 [**GitHub Actions**](https://docs.github.com/en/actions) 失败，或推送需验收 Actions 检查的变更时，必须加载 `jobs-github-actions`；跨项目适用，不能以本地通过或推送成功代替同一提交的远端验收。每次遇到 workflow 失败，必须在同一任务内复盘、蒸馏并回写该 Skill，无须用户再次提醒，具体去重与证据边界按其失败复盘条款执行。
 - 写或改 `SKILL.md` 时，优先在现有对应 Skill 上收口；只有长期独立领域、触发边界清晰、现有 Skill 无法承载时，才新增 Skill，不要动不动就新建。
 - 新增规则前先查同文件和相关 Skill 是否已有同义规则，优先合并或改写原规则；保留非显而易见的工程判断、目录边界、验证步骤和风险提示，删除口号式、重复解释或临时记录。
