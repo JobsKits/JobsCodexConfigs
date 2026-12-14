@@ -45,6 +45,7 @@
 - 注释要精简扼要，只解释“为什么这样做”或“这段负责什么”。不要给每行显而易见的赋值写冗长注释。
 - [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) / [**Swift**](https://www.swift.org/) 文件头注释必须使用 Jobs 标准模板，包含文件名、模块名和 `Created by Jobs on yyyy年M月d日，星期X.`，不要保留只有文件名和模块名的简化头；文件头注释区域和 `#import` / `import` 导入区域之间必须保留一个空行。
 - OC / Swift 代码以人工阅读为优先，函数、分支、循环、closure / Block 与 DSL 正常提行、逐层缩进，不压成一行或用分号串联动作；`return` 独立成行。具体格式归对应 Skill 的可读性章节，替代旧的 `};return` 紧凑规则。
+- Swift 多参数声明在左括号后换行，每个形参独占一行并缩进一级，右括号独立收口。调用时首个实参跟在左括号后，后续实参各占一行并对齐首个实参，右括号跟最后一项。初始化器、下标和嵌套调用按各自的参数层级排版。尾随闭包的捕获列表与 `in` 保持完整，正文按调用所在层级缩进一级。继承与遵循列表每行一个类型。链式 DSL 的第一个动作跟在接收者后，其余动作各占一行并缩进一级，同级点号对齐。长表达式与复合条件按语义展开，用 Swift 解析或编译核对行为。
 - 不主动执行有副作用的大命令，除非用户明确要求或当前任务必须验证。包括但不限于 `sudo`、`rm -rf`、`chmod -R`、`git reset --hard`、`git clean`、`brew upgrade`、`pod install`、`flutter clean`、`xcodebuild`。
 - 网络代理属于侵入性环境变更：操作前说明目的、影响范围、风险和恢复方式，默认限定当前进程及其子进程；必须能随时切回原状态并保留脱敏审计记录，未经明确授权不得持久化或扩大到系统全局。脚本的模式选择、精确备份、恢复与验证遵循 `jobs-macos-shell`。
 - 批量处理文件时默认跳过 `.git`、`node_modules`、`Pods`、`.dart_tool`、`build`、`DerivedData`。
@@ -83,6 +84,11 @@
 - `jobs-python`：Python 脚本、命令行、日志、异常、依赖与测试。
 - `jobs-gui`：Jobs 自有界面的唯一规则入口，涵盖桌面、手机／平板、Web／H5、小程序、控件、动效、平台实现与验收交付。
 - `jobs-dart-flutter`：Dart／Flutter 工程、SDK、依赖、构建、打包和代码生成。
+- `jobs-android-java`：Android Java 原生 View、主题资源、生命周期及已创建控件的外观更新。
+- `jobs-android-kotlin`：Android Kotlin 的 View 或 Compose 主题、资源和状态观察。
+- `jobs-harmony-arkts`：ArkTS 和 ArkUI 的资源、宿主颜色模式及页面刷新。
+- `jobs-harmony-cangjie`：仓颉与 ArkUI 混合工程的主题、桥接接口及应用状态。
+- `jobs-javascript-typescript`：JavaScript、TypeScript、Vue、React Native 和 uni-app 的主题与响应式组件。
 - `hacker`：Hacker、安全研究、恶意仓库静态审阅、授权渗透测试边界、蓝队排查、IOC 和 HTTP 代理安全测试。
 
 ### 3.2、<span id="external-user-skills">外源用户级 Skills 现用清单</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
