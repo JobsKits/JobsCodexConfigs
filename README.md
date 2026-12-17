@@ -1,5 +1,7 @@
 # `【MacOS】💻JobsCodexConfigs`
 
+![Tool Codex](https://img.shields.io/badge/tool-Codex-0369a1) ![Type Configuration](https://img.shields.io/badge/type-Configuration-475569)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->
