@@ -1356,10 +1356,14 @@ print_summary() {
 }
 # 展示当前单向维护规则；旧反向部署参数均不能触发写入。
 show_script_intro_and_stop() {
-  print -r -- '【MacOS】同步Codex配置到WorkBuddy.command：此反向部署入口已停用。'
-  print -r -- '当前方向：工作机维护 WorkBuddy，确认后的规则再语义转译到 Codex。'
-  print -r -- '本入口不复制 Skills、不渲染镜像、不改 MEMORY.md，也不创建日志或备份。'
-  print -r -- '请在工作机维护 WorkBuddy；Codex 侧使用本仓的配置注入入口。'
+    local jobs_intro_format='%s\n'
+    if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+          "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]] &&
+       ! env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
+        jobs_intro_format='\033[0;32m%s\033[0m\n'
+    fi
+    printf "$jobs_intro_format"  '此反向部署入口已停用，所有旧参数均不再生效。' \
+        '请在工作机维护 WorkBuddy，经确认后再把规则语义转译到 Codex。'
   case "${1:-}" in
     --help|-h) exit 0 ;;
     *) print -u2 -r -- '已停止：--yes、--skills-only 等旧参数不能恢复反向同步。'; exit 2 ;;
