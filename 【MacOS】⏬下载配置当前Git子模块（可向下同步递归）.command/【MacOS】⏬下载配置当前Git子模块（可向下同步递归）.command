@@ -774,6 +774,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -1464,7 +1466,7 @@ jobs_fzf_ensure() {
     command_status=("${pipestatus[@]}")
     result=${command_status[1]}
     log_result=${command_status[2]}
-    if (( log_result != 0 )); then print -u2 -r -- "✖ fzf 输出记录失败，退出码 $log_result；未继续重试或报告就绪。"; return "$log_result"; fi
+    if (( log_result != 0 )); then jobs_prompt_output print -u2 -r -- "✖ fzf 输出记录失败，退出码 $log_result；未继续重试或报告就绪。"; return "$log_result"; fi
     if (( result == 0 )); then
       rehash
       if jobs_fzf_find; then jobs_fzf_note "✔ fzf 已通过版本与菜单选项复检：$JOBS_FZF_BIN"; return 0; fi
@@ -1487,7 +1489,7 @@ jobs_fzf_ensure() {
 jobs_fzf_pick() {
   local title="$1" level="${2:-root}" selected="" result=0 record="" key="" choice="" index=0 header=""
   shift 2
-  local -a choices=("$@") menu=($'C\t× 取消本轮')
+  local -a choices=("$@") menu=() focus=()
   JOBS_FZF_SELECTED=""
   JOBS_FZF_QUERY="${JOBS_FZF_INITIAL_QUERY:-}"
   (( ${#choices[@]} )) || return 1
@@ -1502,6 +1504,7 @@ jobs_fzf_pick() {
     header='↑/↓ 或 Tab 选择；回车确认；← / Esc / Ctrl+C 取消'
   else
     menu+=($'B\t← 返回上一层')
+    [[ -n "$JOBS_FZF_QUERY" ]] || focus=(--bind='load:pos(2)')
     header='↑/↓ 或 Tab 选择；回车确认；← 返回上一层；Esc / Ctrl+C 取消'
   fi
   for choice in "${choices[@]}"; do
@@ -1510,7 +1513,7 @@ jobs_fzf_pick() {
     menu+=("D${index}"$'\t'"$choice")
   done
   selected="$(print -rl -- "${menu[@]}" | /usr/bin/env -u FZF_DEFAULT_OPTS -u FZF_DEFAULT_OPTS_FILE -u FZF_DEFAULT_COMMAND \
-    "$JOBS_FZF_BIN" --no-multi --sync --print-query --query="$JOBS_FZF_QUERY" --layout=reverse --height=60% --border --delimiter=$'\t' --with-nth=2.. --prompt="$title > " \
+    "$JOBS_FZF_BIN" --no-multi --sync --print-query --query="$JOBS_FZF_QUERY" --layout=reverse --height=60% --border --delimiter=$'\t' --with-nth=2.. --prompt="$title > " "${focus[@]}" \
       --bind='up:up,down:down,tab:down,shift-tab:up' --expect=left,shift-left,alt-left,ctrl-left,alt-shift-left,ctrl-alt-left,ctrl-shift-left,ctrl-alt-shift-left --header="$header")" || result=$?
   if [[ "$selected" == *$'\n'* ]]; then
     JOBS_FZF_QUERY="${selected%%$'\n'*}"
@@ -1524,7 +1527,7 @@ jobs_fzf_pick() {
   fi
   (( result == 0 )) || { (( result == 1 || result == 130 )) && return 130; return "$result"; }
   key="${record%%$'\t'*}"
-  [[ -n "$record" && "$key" != C ]] || return 130
+  [[ -n "$record" ]] || return 130
   [[ "$key" != B ]] || return 20
   [[ "$key" == D<-> ]] || { jobs_fzf_note '✖ 选择器返回无效操作标记。'; return 1; }
   index="${key#D}"
@@ -2238,7 +2241,7 @@ exit $result;
     if (( result != 124 )) && ! LC_ALL=C /usr/bin/grep -Eiq 'could not resolve (host|proxy)|failed to connect|connection (reset|refused|timed out|closed|aborted)|operation timed out|operation too slow|timeout was reached|curl (18|28|35|52|55|56|92)|network is unreachable|early EOF|unexpected disconnect|remote end hung up|SSL_ERROR_SYSCALL|TLS connection was non-properly terminated|HTTP/2 stream .*not closed cleanly|requested URL returned error: (408|429|5[0-9][0-9])|RPC failed' "$error_file"; then
       return "$result"
     fi
-    print -u2 -r -- "⚠ Git ${git_operation} 网络失败（退出码 ${result}）；${retry_delay} 秒后重试 $(( attempt + 1 ))/${attempt_limit}。"
+    jobs_prompt_output print -u2 -r -- "⚠ Git ${git_operation} 网络失败（退出码 ${result}）；${retry_delay} 秒后重试 $(( attempt + 1 ))/${attempt_limit}。"
     if (( retry_delay > 0 )); then
       /bin/sleep "$retry_delay" &
       watchdog_pid=$!
@@ -2819,7 +2822,7 @@ ensure_git_remote() {
 
   local remote_url=""
   while true; do
-    printf '请输入父仓 Git 远端地址（用于 %s）：' "$remote_name"
+    jobs_prompt_output --question printf '请输入父仓 Git 远端地址（用于 %s）：' "$remote_name"
     IFS= read -r remote_url || return 130
     remote_url="$(trim_string "$remote_url")"
 
@@ -3907,12 +3910,12 @@ validate_remote_access_or_loop_continue() {
 add_new_git_url_interactive() {
   while true; do
     echo ""
-    echo "请输入新的 Git 仓库地址（任意托管站点）："
+    jobs_prompt_output --question echo "请输入新的 Git 仓库地址（任意托管站点）："
     jobs_prompt_output echo "  支持：https://git.example.com/group/project"
     jobs_prompt_output echo "  支持：ssh://git@git.example.com:2222/group/project.git"
     echo "  支持：git@git.example.com:group/project.git"
-    jobs_prompt_output echo "  输入一个空格后回车：返回上一页"
-    printf 'Git 地址：'
+    jobs_prompt_output --question echo "  输入一个空格后回车：返回上一页"
+    jobs_prompt_output --question printf 'Git 地址：'
 
     local input=""
     IFS= read -r input || return 130
@@ -3959,7 +3962,7 @@ add_new_git_url_interactive() {
     echo "如果希望以后固定保留，请把下面这一行加入脚本顶部 SUBMODULE_REPO_URLS："
     echo "  \"$input|$local_path\""
     echo ""
-    jobs_prompt_output echo "按 [Enter] 返回菜单"
+    jobs_prompt_output --question echo "按 [Enter] 返回菜单"
     local dummy=""
     IFS= read -r dummy
     return 0
@@ -4375,7 +4378,7 @@ show_download_intro_and_select() {
   if ! jobs_fzf_find; then
     IFS= read -r "?$(jobs_prompt_render '本页用途选择需要准备健康 fzf，随后仍需确认具体同步模式；按回车继续准备，Ctrl+C 取消：')" || return 130
   fi
-  selected="$(jobs_fzf_choose '选择用途（默认取消）' root '只拉取（默认，不暂存、不提交、不推送）' '维护子模块（使用本仓清单及原提交开关）')" || picker_result=$?
+  selected="$(jobs_fzf_choose '选择用途（默认只拉取）' root '只拉取（默认，不暂存、不提交、不推送）' '维护子模块（使用本仓清单及原提交开关）')" || picker_result=$?
   (( picker_result == 0 )) || return "$picker_result"
   case "$selected" in
     '只拉取（默认，不暂存、不提交、不推送）') DOWNLOAD_OPERATION_MODE=readonly ;;
@@ -4747,11 +4750,23 @@ show_script_intro_and_wait() {
 # 用 AppleScript argv 和 shell 引号传递路径，启动器不执行 Git 业务。
 open_terminal_for_repository() {
   [[ "$#" -eq 1 && -d "$1" ]] || { print -u2 -r -- 'SourceTree 必须传入一个有效仓库目录（$REPO）。'; return 1; }
-  /usr/bin/osascript - "$SCRIPT_PATH" "${1:A}" <<'APPLESCRIPT'
+  # 新终端自行判断颜色能力，保留子进程退出码，不退出交互 Shell。
+  local exit_report='
+    if [[ -t 1 && -n ${TERM:-} && $TERM != dumb && -z ${NO_COLOR+x} && ${PLAIN_OUTPUT:-0} != 1 && ${IS_SOURCETREE_RUNTIME:-0} != 1 ]] &&
+        ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE "^(SOURCETREE|SOURCE_TREE)" >/dev/null; then
+      local tone=31
+      [[ $1 == 0 ]] && tone=32
+      printf "\n只拉取结束，退出码：\033[1;%sm%s\033[0m\n" "$tone" "$1"
+    else
+      printf "\n只拉取结束，退出码：%s\n" "$1"
+    fi
+    exit "$1"
+  '
+  /usr/bin/osascript - "$SCRIPT_PATH" "${1:A}" "$exit_report" <<'APPLESCRIPT'
 on run argv
   set scriptPath to item 1 of argv
   set repositoryPath to item 2 of argv
-  set shellCommand to "/bin/zsh " & quoted form of scriptPath & " --terminal-run " & quoted form of repositoryPath & "; jobs_pull_result=$?; printf '\n只拉取结束，退出码：%s\n' \"$jobs_pull_result\""
+  set shellCommand to "/bin/zsh " & quoted form of scriptPath & " --terminal-run " & quoted form of repositoryPath & "; /bin/zsh -f -c " & quoted form of item 3 of argv & " jobs-status \"$?\""
   tell application "Terminal"
     activate
     do script shellCommand

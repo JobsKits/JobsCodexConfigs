@@ -25,6 +25,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2"><span id="前言">🔥 前言</span></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：135（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 这份文件是 Jobs 本机 Codex 的全局指导文件，部署目标为 `~/.codex/AGENTS.md`。详细的专项规范由独立 [**JobsSkills**](https://github.com/JobsKits/JobsSkills) 仓库管理，现行工作树位于 `$HOME/.agents/skills`，让 Codex 按任务场景自动加载对应技能。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、总原则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -36,7 +38,7 @@
 - 任务中或结束前如果产生经用户确认的长期规划、稳定偏好、工作流决策或项目约束，必须按 `jobs-obsidian-memory` 去重后写入永久记忆库并更新索引；不写入密码、Token、私钥、Cookie、临时闲聊或未验证推断。
 - 先读现有仓库和同类文件，再动手改。优先复用 `./..`、`../../JobsGenesis`、`../../JobsDocs/🔥Shell脚本代码片段.md/Shell脚本代码片段.md`、`~/Documents/JobsOCBaseConfigDemo/JobsByPods` 的现成风格。
 - 默认只改用户要求范围内的文件。遇到已有改动，不回滚、不覆盖、不顺手重构。
-- App 功能对齐先做资产盘点，再依据盘点表补齐；以后每次修改 App，必须在同一任务内同步对应资产盘点表的入口、行为、默认值、持久化、生命周期、代码位置、差异与验证状态，区分源码已实现、实际已验和待核项，不能把旧报表当成当前实现。盘点与项目报告集中到项目根目录的 `项目相关报告/`，根目录 `README.md` 必须保留；报告迁移时同步相对链接和工程引用，保留工具要求的固定配置入口。
+- App 功能对齐先做资产盘点，再依据盘点表补齐；以后每次修改 App，必须在同一任务内同步对应资产盘点表的入口、行为、默认值、持久化、生命周期、代码位置、差异与验证状态，区分源码已实现、实际已验和待核项，不能把旧报表当成当前实现。盘点与项目报告集中到项目根目录的 `项目相关报告/`。仅在 `/Users/jobs/Documents/GitHub/` 下，各级名称恰为 `项目相关报告` 的目录统一使用 `.项目相关报告/`。保留 `JobsOCBaseConfigDemo@ByPods` 和 `JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo` 已有的 `项目相关报告.md/`。保留根目录 `README.md`，迁移时同步相对链接、工程引用和脚本路径，保留原有 Git 跟踪与忽略范围及工具要求的固定配置入口。
 - 工程内路径默认可迁移：脚本、App 启动器、源码导入、资源和配置优先使用相对路径或语言原生包引用，不硬编码开发机的用户目录、仓库位置或盘符，也不隐式依赖启动工作目录。路径基准从脚本 / App 实际位置或项目根目录解析；系统约定目录或工具路径、运行时解析得到的绝对路径和用户显式传入路径可按需使用，但不能把本机路径固化为分发产物的运行依赖。脚本与 [**Flutter**](https://flutter.dev/) import 的具体规则分别归 `jobs-macos-shell`、`jobs-dart-flutter`。
 - 所有代码任务默认只修改 Jobs 本人编写或已明确由 Jobs 接管维护的源码。根目录 `Pods/`、`ManualBy*Pods@Pods`、`PodsManual`、手工第三方、供应商和生成代码，以及文件头、版权或路径显示为他人作者的源码一律排除；即使这些文件位于项目或本地 Pod 内也不得修改。所有权不明确时先排除并报告，只有用户明确点名授权后才进入。
 - 用户在主任务执行过程中插入临时问题时，先回答插入问题；回答完成后必须主动回到被打断的主流程继续推进。除非用户明确说“暂停 / 停止 / 改做新任务”，否则不能把插入问题当成本轮终点。若不确定主流程停在哪一步，先用一句话复述当前主流程状态和下一步，再继续执行。
