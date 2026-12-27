@@ -44,7 +44,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：285（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：286（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+[**JobsCodexConfigs 官网**](https://jobskits.github.io/JobsCodexConfigs/) · [本地打开官网](./.官网/index.html)
 
 > `【MacOS】💻JobsCodexConfigs` 是 Jobs 本机 [**Codex**](https://openai.com/codex) 全局配置仓库，负责维护 `AGENTS.md`、挂载独立 [**JobsSkills**](https://github.com/JobsKits/JobsSkills) 子模块，并通过脚本部署全局指导与注册现行用户级 Skills。
 
