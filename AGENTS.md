@@ -25,7 +25,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2"><span id="前言">🔥 前言</span></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：135（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：136（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 这份文件是 Jobs 本机 Codex 的全局指导文件，部署目标为 `~/.codex/AGENTS.md`。详细的专项规范由独立 [**JobsSkills**](https://github.com/JobsKits/JobsSkills) 仓库管理，现行工作树位于 `$HOME/.agents/skills`，让 Codex 按任务场景自动加载对应技能。
 
@@ -36,14 +36,14 @@
 - <span id="quota-reset-only-after-exhaustion">额度重置只在耗尽后使用。</span>用户已授权自动使用重置机会时，必须等本任务适用额度实际耗尽、系统明确限流或拒绝继续执行后，才按授权次数兑换；未耗尽、接近上限、99%预警或产品允许提前使用，均不得提前消耗重置，避免浪费剩余额度。承诺自动处理前先核实当前会话的兑换入口与权限；没有可用入口或工具明确受限时立即说明并交用户接手，不虚称可以后台自动执行，不绕过限制。查询额度不等于兑换；兑换后核对可验证结果，没有操作回执或可核对记录时，不得把用量归零、剩余次数变化、周期恢复或平台赠送推断成“已兑换”。不超出用户授权次数，也不擅自购买／充值。
 - 每次任务开始前必须加载 `jobs-obsidian-memory`：先扫描 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】📒CodexByObsidian/JobsCodexMemory` 目录，再读取 `00-记忆入口.md`、稳定偏好、工作流决策和当前项目命中的笔记；不得因为记忆库变大就全量注入无关正文。
 - 任务中或结束前如果产生经用户确认的长期规划、稳定偏好、工作流决策或项目约束，必须按 `jobs-obsidian-memory` 去重后写入永久记忆库并更新索引；不写入密码、Token、私钥、Cookie、临时闲聊或未验证推断。
-- 先读现有仓库和同类文件，再动手改。优先复用 `./..`、`../../JobsGenesis`、`../../JobsDocs/🔥Shell脚本代码片段.md/Shell脚本代码片段.md`、`~/Documents/JobsOCBaseConfigDemo/JobsByPods` 的现成风格。
+- 先读现有仓库和同类文件，再动手改。优先复用 `./..`、`../../JobsGenesis`、`../../JobsDocs/🔥Shell脚本代码片段/Shell脚本代码片段.md`、`~/Documents/JobsOCBaseConfigDemo/JobsByPods` 的现成风格。
 - 默认只改用户要求范围内的文件。遇到已有改动，不回滚、不覆盖、不顺手重构。
 - App 功能对齐先做资产盘点，再依据盘点表补齐；以后每次修改 App，必须在同一任务内同步对应资产盘点表的入口、行为、默认值、持久化、生命周期、代码位置、差异与验证状态，区分源码已实现、实际已验和待核项，不能把旧报表当成当前实现。盘点与项目报告集中到项目根目录的 `项目相关报告/`。仅在 `/Users/jobs/Documents/GitHub/` 下，各级报告目录统一使用 `.项目相关报告/`，已有的 `项目相关报告/` 和 `项目相关报告.md/` 均迁入该隐藏目录。同名普通文件不改名。保留根目录 `README.md`，迁移时同步相对链接、工程引用和脚本路径，保留原有 Git 跟踪与忽略范围及工具要求的固定配置入口。
 - 工程内路径默认可迁移：脚本、App 启动器、源码导入、资源和配置优先使用相对路径或语言原生包引用，不硬编码开发机的用户目录、仓库位置或盘符，也不隐式依赖启动工作目录。路径基准从脚本 / App 实际位置或项目根目录解析；系统约定目录或工具路径、运行时解析得到的绝对路径和用户显式传入路径可按需使用，但不能把本机路径固化为分发产物的运行依赖。脚本与 [**Flutter**](https://flutter.dev/) import 的具体规则分别归 `jobs-macos-shell`、`jobs-dart-flutter`。
 - 所有代码任务默认只修改 Jobs 本人编写或已明确由 Jobs 接管维护的源码。根目录 `Pods/`、`ManualBy*Pods@Pods`、`PodsManual`、手工第三方、供应商和生成代码，以及文件头、版权或路径显示为他人作者的源码一律排除；即使这些文件位于项目或本地 Pod 内也不得修改。所有权不明确时先排除并报告，只有用户明确点名授权后才进入。
 - 用户在主任务执行过程中插入临时问题时，先回答插入问题；回答完成后必须主动回到被打断的主流程继续推进。除非用户明确说“暂停 / 停止 / 改做新任务”，否则不能把插入问题当成本轮终点。若不确定主流程停在哪一步，先用一句话复述当前主流程状态和下一步，再继续执行。
 - 接到散落旧脚本、旧笔记、压缩包整理类任务时，目标不是机械搬运，而是按 Jobs 规范优化代码结构、统一交互、补齐 README、防误触和日志。
-- 涉及界面的任务必须加载 `jobs-gui`。桌面、手机／平板、Web／H5、小程序、界面素材、平台实现、动效和验收交付的 Jobs 自有规则统一由该 Skill 及其附件维护。语言、脚本和工程专项负责各自的非界面技术规则。
+- 涉及界面的任务必须加载 `jobs-gui`。同一产品的 UI 原型与各端前端代码平行维护，改动任一侧，同一任务内同步修改其余适用端并分别验收。桌面、手机／平板、Web／H5、小程序、界面素材、平台实现、动效和验收交付的 Jobs 自有规则统一由该 Skill 及其附件维护。语言、脚本和工程专项负责各自的非界面技术规则。
 - 注释要精简扼要，只解释“为什么这样做”或“这段负责什么”。不要给每行显而易见的赋值写冗长注释。
 - [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) / [**Swift**](https://www.swift.org/) 文件头注释必须使用 Jobs 标准模板，包含文件名、模块名和 `Created by Jobs on yyyy年M月d日，星期X.`，不要保留只有文件名和模块名的简化头；文件头注释区域和 `#import` / `import` 导入区域之间必须保留一个空行。
 - OC / Swift 代码以人工阅读为优先，函数、分支、循环、closure / Block 与 DSL 正常提行、逐层缩进，不把完整实现压成一行。OC 的块后 `return`、初始化赋值和实现区留白遵循 `jobs-objective-c-pods` 的可读性规则。Swift 的 `return` 独立成行，不用分号串联动作，具体格式遵循 `jobs-swift`。
@@ -74,6 +74,7 @@
 
 ### <span id="jobs-toc-heading-5" data-jobs-toc="v2">3.1、Jobs 自有专项规则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+- `jobs-software-project` 覆盖软件项目规划、部署与交付。`/Users/jobs/Documents/GitHub/JobsBaseConfig/` 及其下所有项目均不适用该 Skill 和附件，其他专项或索引的引用也不触发，仍按各工程既有规范和适用专项执行。其余工程新建、修改或打包部署脚本时，必须同时按该 Skill 和 `jobs-macos-shell` 的单系统独立交付规则执行，公用模块内嵌到各自脚本，逐端隔离验收。
 - `jobs-macos-shell`：MacOS 原生 Shell / zsh / `.command` / Homebrew / fzf / 自检 / 批量脚本。
 - `jobs-git-repository`：Git 仓库结构、JobsMacEnvVarConfigs、安装与升级入口规则。
 - `jobs-github-actions`：跨项目 [**GitHub Actions**](https://docs.github.com/en/actions) workflow、复用与复合 action、CI 失败排查、推送前检查和远端验收。
@@ -103,7 +104,7 @@
 | `ui-ux-pro-max` | 跨端 UI／UX 与设计系统 | [**UI UX Pro Max**](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)，`.claude/skills/ui-ux-pro-max`；提交 `6ae86f61f520d6ca229d2f40e070410638c908c5`，独立重装；入口使用同提交官方 Codex 全局模板 |
 | `impeccable` | 界面设计、点评与精修 | [**Impeccable**](https://github.com/pbakaus/impeccable)，`.agents/skills/impeccable`；提交 `c1e0e5492fbb524f5df84d635ecfae7dc438ec45`，独立重装 |
 | `web-design-guidelines` | Web 界面规范审查 | [**Vercel Agent Skills**](https://github.com/vercel-labs/agent-skills)，`skills/web-design-guidelines`；提交 `1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62`，独立重装 |
-| `graphify` | 文件与代码知识图谱 | [**Graphify**](https://github.com/safishamsi/graphify)，Skill 随仓恢复；另装工具包 `graphifyy==0.8.20`，命令 `graphify` |
+| `graphify` | 文件与代码知识图谱 | [**Graphify**](https://github.com/safishamsi/graphify)，Skill 随仓恢复。装好 `graphifyy==0.8.20` 后按 `$HOME/.agents/skills/jobs-git-repository/JobsGraphify.py/README.md` 恢复入口。GitHub 工作目录使用 `.graphify-out/`，上游 Skill 示例中的输出路径同步替换，解释器取 `graphify --jobs-python`。Windows 通过该脚本设置隐藏属性 |
 | `motion-design` | 动效、缓动与动画编排 | [**LottieFiles Motion Design Skill**](https://github.com/LottieFiles/motion-design-skill)，`skills/motion-design`，版本 `1.0.0`；随仓恢复 |
 | `microsoft-foundry` | 模型、资源与 Agent 生命周期 | [**Microsoft Azure Skills**](https://github.com/microsoft/azure-skills)，`.github/plugins/azure-skills/skills/microsoft-foundry`，根版本 `1.2.32`；完整包随仓恢复 |
 | `finetuning` | 模型微调、训练与评估 | 同 Foundry 包，位于 `microsoft-foundry/finetuning`；随仓恢复 |
